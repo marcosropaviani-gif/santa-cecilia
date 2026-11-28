@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#44517D">
+<title>Residencial Santa Cecília — protótipo do sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@500;600;700&amp;display=swap">
+<style>
+:root {
+  --azul: #44517D; --azul-esc: #364168; --azul-claro: #C9D0E3;
+  --tinta: #1F2740; --tinta2: #3F4963; --cinza: #5A6480;
+  --fundo: #F4F5F8; --linha: #DDE1E8; --linha2: #ECEEF3;
+  --amarelo: #E3BA3A; --link: #2F4A8A;
+  --titulo: Montserrat, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 14px/1.5 Inter, 'Segoe UI', system-ui, sans-serif; }
+h1, h2, p, ol { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--amarelo); outline-offset: 2px; }
+
+/* estrutura */
+.shell { display: flex; min-height: 100vh; }
+.side { flex: 0 0 260px; background: var(--azul); color: #fff; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto; padding-bottom: 20px; }
+.marca small { display: block; font: 600 10px/1.2 var(--titulo); letter-spacing: .34em; color: #D5DBEA; }
+.marca b { display: block; font: 700 19px/1.2 var(--titulo); letter-spacing: .14em; margin-top: 4px; }
+.marca i { display: block; width: 40px; height: 3px; background: var(--amarelo); margin-top: 14px; }
+.side .marca { padding: 30px 24px 18px; }
+.side .marca span { display: block; font-size: 12px; color: #D5DBEA; margin-top: 12px; }
+.grupo { padding: 14px 14px 0; }
+.grupo-t { padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--azul-claro); }
+.nav-item { display: block; width: 100%; min-height: 44px; padding: 0 10px; margin-bottom: 2px; border: 0; border-radius: 6px; background: transparent; color: #fff; text-align: left; }
+.nav-item:hover { background: #3D4972; }
+.nav-item.on { background: var(--azul-esc); font-weight: 600; }
+.quem { margin-top: auto; padding: 28px 24px 0; }
+.quem-in { border-top: 1px solid #6676A3; padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.quem-in small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--azul-claro); }
+.quem-in b { font-size: 15px; font-weight: 600; }
+.bt-claro { min-height: 44px; padding: 0 12px; border: 1px solid var(--azul-claro); border-radius: 6px; background: transparent; color: #fff; font-size: 13px; font-weight: 600; }
+.bt-claro:hover { background: #3D4972; }
+
+.top { display: none; }
+.tabs { display: none; }
+main { flex: 1 1 0; min-width: 0; padding: 0 40px 56px; }
+.conteudo { max-width: 1120px; }
+.demo { margin: 0 -40px 32px; padding: 9px 40px; background: #E9EDF6; border-bottom: 1px solid #CFD5E1; font-size: 13px; color: #22335F; }
+
+/* cabeçalho de tela */
+.cab { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+.cab > div { display: flex; flex-direction: column; gap: 6px; }
+.sobre { font: 600 11px/1.3 var(--titulo); letter-spacing: .16em; text-transform: uppercase; color: var(--cinza); }
+h1 { font: 600 26px/1.25 var(--titulo); letter-spacing: -.01em; }
+.lead { font-size: 15px; color: var(--cinza); max-width: 62ch; }
+
+/* peças */
+.painel { background: #fff; border: 1px solid var(--linha); border-radius: 10px; }
+.painel-t { padding: 18px 22px 14px; font: 600 15px/1.3 var(--titulo); }
+.bt { min-height: 44px; padding: 0 16px; border: 1px solid #CFD5E1; border-radius: 6px; background: #fff; color: #2F3A5C; font-size: 13px; font-weight: 600; }
+.bt:hover { background: #F4F5F8; }
+.bt.pri { border-color: var(--azul); background: var(--azul); color: #fff; font-size: 14px; padding: 0 20px; }
+.bt.pri:hover { background: var(--azul-esc); }
+.bt.contorno { border-color: var(--azul); }
+.lk { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--link); font-weight: 600; text-decoration: underline; }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.rot { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--cinza); }
+.duas { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.larga { flex: 999 1 520px; min-width: 0; }
+.estreita { flex: 1 1 280px; min-width: 0; }
+.mb { margin-bottom: 24px; }
+
+/* mural */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 24px; }
+.chip { min-height: 44px; padding: 0 14px; border: 1px solid #CFD5E1; border-radius: 6px; background: #fff; color: var(--tinta2); font-size: 13px; font-weight: 600; }
+.chip.on { border-color: var(--azul); background: var(--azul); color: #fff; }
+.item { display: flex; gap: 20px; padding: 22px 24px; border-top: 1px solid #E6E9EF; }
+.quando { flex: 0 0 64px; }
+.quando b { display: block; font: 600 20px/1.1 var(--titulo); }
+.quando span { font-size: 12px; color: var(--cinza); white-space: nowrap; }
+.corpo { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.meta .autor { font-size: 12px; color: var(--cinza); }
+.item h2 { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.item p { color: var(--tinta2); max-width: 68ch; }
+.ups { background: var(--fundo); border-radius: 6px; padding: 4px 14px; }
+.up { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 8px 0; font-size: 13px; }
+.up b { flex: 0 0 auto; font-weight: 600; color: #2F3A5C; }
+.up span { flex: 1 1 240px; color: var(--tinta2); }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vazio { padding: 28px 24px; border-top: 1px solid #E6E9EF; color: var(--cinza); }
+.bloco { padding: 20px 22px; }
+.bloco + .bloco { border-top: 1px solid #E6E9EF; }
+.bloco h2 { margin-bottom: 10px; font: 600 13px/1.3 var(--titulo); letter-spacing: .08em; text-transform: uppercase; color: #2F3A5C; }
+.par { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; color: var(--tinta2); }
+.par b { color: var(--tinta); font-weight: 600; }
+.comp { padding: 7px 0; color: var(--tinta2); }
+.comp b { display: block; font-weight: 600; }
+.ag { display: flex; gap: 12px; padding: 7px 0; color: var(--tinta2); }
+.ag b { flex: 0 0 44px; color: var(--tinta); font-weight: 600; }
+
+/* formulário */
+.form { max-width: 640px; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px; }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label { font-size: 13px; font-weight: 600; }
+.campo input, .campo select, .campo textarea, .data { min-height: 44px; padding: 0 12px; border: 1px solid #B9C0CF; border-radius: 6px; background: #fff; }
+.campo textarea { padding: 10px 12px; line-height: 1.5; resize: vertical; }
+.marcar { display: flex; gap: 10px; align-items: center; min-height: 44px; color: var(--tinta2); }
+.marcar input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; }
+
+/* tabelas */
+.tr { display: grid; grid-template-columns: var(--cols); gap: 16px; align-items: center; padding: 13px 22px; border-bottom: 1px solid var(--linha2); }
+.tr.th { padding: 10px 22px; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cinza); }
+.tr.aperta { padding-top: 5px; padding-bottom: 5px; }
+.td { color: var(--tinta2); min-width: 0; }
+.td1 { color: var(--tinta); font-weight: 500; }
+.dir { text-align: right; font-variant-numeric: tabular-nums; }
+.tb > .tr:last-child { border-bottom: 0; }
+.nota { padding: 14px 22px 18px; font-size: 13px; color: var(--cinza); border-top: 1px solid var(--linha2); }
+
+/* caixa */
+.saldo { display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-end; padding: 24px 28px; }
+.saldo span { display: block; color: var(--cinza); }
+.saldo b { display: block; font-size: 16px; font-weight: 600; }
+.saldo b.grande { font: 600 30px/1.2 var(--titulo); letter-spacing: -.01em; }
+.semanas { padding: 8px; }
+.sem { display: block; width: 100%; padding: 12px 14px; margin-bottom: 2px; border: 0; border-radius: 6px; background: transparent; text-align: left; }
+.sem:hover { background: #F4F5F8; }
+.sem.on { background: #E9EDF6; }
+.sem b { display: block; font-weight: 600; }
+.sem span { display: block; font-size: 13px; color: var(--cinza); }
+.sem span.atraso { color: #8E2B23; }
+.quatro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 16px; padding: 0 22px 18px; }
+.quatro span { display: block; color: var(--cinza); }
+.quatro b { font-size: 16px; font-weight: 600; }
+
+/* assembleia */
+.reuniao { padding: 22px 26px; }
+.reuniao-top { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start; }
+.reuniao h2 { margin: 4px 0 2px; font: 600 18px/1.3 var(--titulo); }
+.reuniao ol { margin-top: 16px; padding-left: 20px; color: var(--tinta2); display: flex; flex-direction: column; gap: 6px; }
+.ata-top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px 22px; }
+.ata-top h2 { font: 600 15px/1.3 var(--titulo); }
+.ata-top span { font-size: 13px; color: var(--cinza); }
+.notif { padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; }
+.notif h2 { font-size: 16px; font-weight: 600; }
+.notif p { color: var(--tinta2); max-width: 68ch; }
+.avisos-mail { padding: 22px 26px; max-width: 640px; }
+.avisos-mail h2 { margin-bottom: 6px; font: 600 15px/1.3 var(--titulo); }
+.lista-mais .nav-mais { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 56px; padding: 0 18px; border: 0; border-bottom: 1px solid var(--linha2); background: transparent; font-weight: 600; text-align: left; }
+.lista-mais .nav-mais:last-child { border-bottom: 0; }
+
+/* aviso */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 30; width: min(560px, calc(100vw - 32px)); display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 6px 6px 16px; background: var(--tinta); color: #fff; border-radius: 8px; }
+.toast button { flex: 0 0 auto; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #fff; font-weight: 600; }
+
+/* celular */
+@media (max-width: 899px) {
+  .side { display: none; }
+  .shell { display: block; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; background: var(--azul); color: #fff; padding: 14px 12px 12px 20px; padding-top: calc(14px + env(safe-area-inset-top)); }
+  .top .marca small { font-size: 9px; }
+  .top .marca b { font-size: 16px; margin-top: 2px; }
+  .top .marca i { width: 32px; margin-top: 8px; }
+  .top .bt-claro { text-align: left; font-size: 12px; line-height: 1.3; }
+  .top .bt-claro span { display: block; font-weight: 400; color: #D5DBEA; }
+  main { padding: 0 16px 108px; }
+  .demo { margin: 0 -16px 20px; padding: 8px 16px; font-size: 12px; }
+  .tabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #fff; border-top: 1px solid var(--linha); padding-bottom: env(safe-area-inset-bottom); }
+  .tab { flex: 1 1 0; min-width: 0; min-height: 60px; padding: 8px 2px; border: 0; background: transparent; color: var(--cinza); font-size: 11px; font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .tab.on { color: #2F3A5C; font-weight: 700; }
+  .tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { font-size: 21px; }
+  .lead { font-size: 14px; }
+  .cab { margin-bottom: 18px; }
+  .cab .bt { width: 100%; }
+  .filtros { padding: 12px 16px; flex-wrap: nowrap; overflow-x: auto; }
+  .chip { flex: 0 0 auto; }
+  .item { flex-direction: column; gap: 6px; padding: 18px 16px; }
+  .quando { flex: 0 0 auto; display: flex; gap: 6px; align-items: baseline; }
+  .quando b { font: 600 13px/1.4 Inter, sans-serif; }
+  .quando span { font-size: 13px; }
+  .form, .reuniao, .notif, .avisos-mail { padding: 20px 16px; }
+  .campo input, .campo select, .campo textarea, .data { font-size: 16px; min-height: 48px; }
+  .form .bt.pri { min-height: 48px; }
+  .painel-t, .ata-top { padding-left: 16px; padding-right: 16px; }
+  .bloco { padding: 18px 16px; }
+  .saldo { padding: 18px 16px; gap: 14px 32px; }
+  .saldo b.grande { font-size: 26px; }
+  .quatro { padding: 0 16px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nota { padding: 14px 16px 16px; }
+  .tr.th { display: none; }
+  .tr, .tr.aperta { display: block; padding: 13px 16px; }
+  .tb > .tr:nth-child(2) { border-top: 1px solid var(--linha); }
+  .td1 { font-weight: 600; margin-bottom: 4px; }
+  .td:not(.td1) { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; padding: 2px 0; }
+  .td:not(.td1)::before { content: attr(data-l); color: var(--cinza); flex: 0 0 auto; }
+  .dir { text-align: left; }
+  .toast { bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  'use strict';
+
+  var ST = {
+    aberto: { t: 'Aguardando o síndico', c: '#7A4B00', b: '#FBF0D3' },
+    agendado: { t: 'Agendado', c: '#2F4A8A', b: '#E4EAF7' },
+    concluido: { t: 'Realizado', c: '#1E5E3F', b: '#DFF0E6' }
+  };
+  var SIT = {
+    'Em dia': ['#DFF0E6', '#1E5E3F'], 'Agendada': ['#E4EAF7', '#2F4A8A'], 'Em andamento': ['#E4EAF7', '#2F4A8A'],
+    'Em defesa': ['#E4EAF7', '#2F4A8A'], 'Atrasada': ['#F8E1DE', '#8E2B23'], 'A fazer': ['#FBF0D3', '#7A4B00'],
+    'Ciente': ['#ECEEF3', '#3F4963'], 'Não aprovada': ['#ECEEF3', '#3F4963']
+  };
+  var TELAS = ['mural', 'novo', 'tarefas', 'contas', 'assembleias', 'documentos', 'unidade', 'mais'];
+
+  var S = {
+    tela: 'mural', sindico: false, filtro: 'tudo', semana: 0, agendando: null, aviso: null,
+    itens: [
+      { id: 7, tipo: 'chamado', dia: '26', mes: 'nov · qua', rotulo: 'Chamado · Portão e guarita', autor: 'Apto 302', status: 'aberto',
+        titulo: 'Portão da garagem demorando a fechar',
+        desc: 'Fica aberto quase um minuto depois que o carro passa. Já vi gente entrando a pé atrás do carro.', ups: [] },
+      { id: 5, tipo: 'chamado', dia: '24', mes: 'nov · ter', rotulo: 'Chamado · Elevador', autor: 'Apto 501', status: 'agendado',
+        titulo: 'Elevador parando entre o 3º e o 4º andar',
+        desc: 'Aconteceu duas vezes esta semana, sempre na subida.',
+        ups: [{ quando: '24/11', quem: 'Síndico', txt: 'Empresa de manutenção chamada. Visita técnica agendada para sábado, 28/11, pela manhã.' }] },
+      { id: 6, tipo: 'contas', dia: '23', mes: 'nov · seg', rotulo: 'Prestação de contas', autor: 'Síndico',
+        titulo: 'Caixa da semana de 16 a 22/11 publicado',
+        desc: 'Saldo informado e 6 comprovantes anexados.', ups: [], link: 'contas', linkRotulo: 'Ver o caixa da semana' },
+      { id: 4, tipo: 'chamado', dia: '21', mes: 'nov · sáb', rotulo: 'Chamado · Iluminação', autor: 'Apto 204', status: 'concluido',
+        titulo: 'Lâmpada queimada no corredor do 2º andar',
+        desc: 'Corredor fica escuro à noite, perto da escada.',
+        ups: [{ quando: '21/11', quem: 'Síndico', txt: 'Agendado para segunda-feira.' }, { quando: '23/11', quem: 'Conselho', txt: 'Lâmpada trocada. O cupom da compra está no caixa da semana.' }] },
+      { id: 3, tipo: 'comunicado', dia: '19', mes: 'nov · qui', rotulo: 'Comunicado', autor: 'Síndico',
+        titulo: "Limpeza da caixa d'água em 05/12",
+        desc: 'Vai faltar água no prédio das 8h às 14h. Guarde água para esse período.', ups: [] },
+      { id: 2, tipo: 'chamado', dia: '17', mes: 'nov · ter', rotulo: 'Chamado · Salão de festas', autor: 'Apto 103', status: 'concluido',
+        titulo: 'Torneira da pia do salão pingando',
+        desc: 'Pinga o tempo todo, mesmo bem fechada.',
+        ups: [{ quando: '21/11', quem: 'Síndico', txt: 'Reparo feito. Recibo anexado no caixa da semana.' }] },
+      { id: 1, tipo: 'assembleia', dia: '14', mes: 'nov · sáb', rotulo: 'Assembleia', autor: 'Conselho',
+        titulo: 'Ata da assembleia de 12/11 publicada',
+        desc: 'Três assuntos votados. Dois viraram pendência com prazo.', ups: [], link: 'assembleias', linkRotulo: 'Ver as decisões' }
+    ]
+  };
+
+  var ROTINA = [
+    { nome: 'Informar o saldo e anexar os comprovantes', freq: 'Toda semana', ultima: '23/11', proxima: '30/11', sit: 'Em dia' },
+    { nome: 'Manutenção do elevador', freq: 'Todo mês', ultima: '17/11', proxima: '10/12', sit: 'Em dia' },
+    { nome: 'Leitura dos medidores de água', freq: 'Todo mês', ultima: '03/11', proxima: '03/12', sit: 'Em dia' },
+    { nome: 'Conferência das contas pelo conselho', freq: 'Todo mês', ultima: '05/11', proxima: '05/12', sit: 'Em dia' },
+    { nome: "Limpeza da caixa d'água", freq: 'A cada 6 meses', ultima: '06/06', proxima: '05/12', sit: 'Agendada' },
+    { nome: 'Dedetização e desratização', freq: 'A cada 6 meses', ultima: '15/05', proxima: '15/11', sit: 'Atrasada' },
+    { nome: 'Recarga dos extintores', freq: 'Todo ano', ultima: '20/01', proxima: '20/01/2027', sit: 'Em dia' },
+    { nome: 'Vistoria do gás central', freq: 'Todo ano', ultima: '02/04', proxima: '02/04/2027', sit: 'Em dia' },
+    { nome: 'Renovação do seguro do prédio', freq: 'Todo ano', ultima: '01/03', proxima: '01/03/2027', sit: 'Em dia' },
+    { nome: 'Assembleia de prestação de contas e orçamento', freq: 'Todo ano', ultima: '11/03', proxima: '10/03/2027', sit: 'Em dia' }
+  ];
+  var PENDENCIAS = [
+    { nome: 'Orçar o conserto do portão da garagem', origem: 'Chamado do apto 302', resp: 'Síndico', prazo: '03/12', sit: 'Em andamento' },
+    { nome: 'Pintar as vagas e a faixa amarela do estacionamento', origem: 'Assembleia de 12/11', resp: 'Síndico', prazo: '20/12', sit: 'A fazer' },
+    { nome: 'Buscar três orçamentos de câmeras para a guarita', origem: 'Assembleia de 12/11', resp: 'Conselho', prazo: '15/12', sit: 'Em andamento' },
+    { nome: 'Trocar o capacho da entrada', origem: 'Chamado do apto 103', resp: 'Subsíndico', prazo: '20/11', sit: 'Atrasada' }
+  ];
+  var SEMANAS = [
+    { periodo: '16 a 22/11', pub: 'Publicado em 23/11, no prazo', atraso: false, inicio: 'R$ 21.940,35', entradas: 'R$ 6.490,00', saidas: 'R$ 3.212,80', fim: 'R$ 25.217,55',
+      gastos: [
+        { data: '17/11', nome: 'Manutenção mensal do elevador', valor: 'R$ 890,00', doc: 'nota fiscal' },
+        { data: '18/11', nome: 'Produtos de limpeza', valor: 'R$ 312,40', doc: 'cupom' },
+        { data: '19/11', nome: 'Conta de luz das áreas comuns', valor: 'R$ 1.126,90', doc: 'fatura' },
+        { data: '20/11', nome: 'Lâmpadas do corredor do 2º andar', valor: 'R$ 68,50', doc: 'cupom' },
+        { data: '21/11', nome: 'Jardinagem', valor: 'R$ 350,00', doc: 'recibo' },
+        { data: '21/11', nome: 'Reparo da torneira do salão de festas', valor: 'R$ 465,00', doc: 'recibo' }
+      ] },
+    { periodo: '09 a 15/11', pub: 'Publicado em 16/11, no prazo', atraso: false, inicio: 'R$ 19.356,15', entradas: 'R$ 5.015,00', saidas: 'R$ 2.430,80', fim: 'R$ 21.940,35',
+      gastos: [
+        { data: '10/11', nome: 'Conta de água das áreas comuns', valor: 'R$ 742,30', doc: 'fatura' },
+        { data: '12/11', nome: 'Cópias e material da assembleia', valor: 'R$ 88,50', doc: 'cupom' },
+        { data: '13/11', nome: 'Recarga do gás central', valor: 'R$ 1.600,00', doc: 'nota fiscal' }
+      ] },
+    { periodo: '02 a 08/11', pub: 'Publicado em 11/11, com 2 dias de atraso', atraso: true, inicio: 'R$ 20.108,65', entradas: 'R$ 1.180,00', saidas: 'R$ 1.932,50', fim: 'R$ 19.356,15',
+      gastos: [
+        { data: '04/11', nome: 'Seguro do prédio, parcela do mês', valor: 'R$ 1.240,00', doc: 'boleto pago' },
+        { data: '06/11', nome: 'Portaria, horas extras', valor: 'R$ 692,50', doc: 'recibo' }
+      ] }
+  ];
+  var DECISOES = [
+    { nome: 'Pintar as vagas e a faixa amarela do estacionamento', votos: 'Aprovada, 18 a 3', sit: 'A fazer' },
+    { nome: 'Buscar três orçamentos de câmeras para a guarita', votos: 'Aprovada, 20 a 1', sit: 'Em andamento' },
+    { nome: 'Trocar a empresa de limpeza', votos: 'Rejeitada, 9 a 12', sit: 'Não aprovada' }
+  ];
+  var DOCUMENTOS = [
+    { nome: 'Convenção do condomínio', serve: 'As regras gerais do prédio', validade: 'Sem validade' },
+    { nome: 'Regimento interno', serve: 'Regras de convivência e de uso', validade: 'Sem validade' },
+    { nome: 'Atas das assembleias', serve: 'O que foi decidido em reunião', validade: 'Sem validade' },
+    { nome: 'Apólice do seguro do prédio', serve: 'Seguro obrigatório por lei', validade: 'Até 01/03/2027' },
+    { nome: 'Alvará dos bombeiros', serve: 'Prevenção de incêndio', validade: 'A preencher' },
+    { nome: 'Contrato de manutenção do elevador', serve: 'Visita mensal e chamados', validade: 'A preencher' },
+    { nome: 'Contrato da portaria', serve: 'Serviço da guarita', validade: 'A preencher' }
+  ];
+  var REGISTRO = [
+    { data: '12/10', apto: '302', tipo: 'Advertência', motivo: 'Veículo fora da vaga demarcada', sit: 'Ciente' },
+    { data: '03/10', apto: '404', tipo: 'Multa', motivo: 'Barulho após as 22h, segunda ocorrência', sit: 'Em defesa' },
+    { data: '18/09', apto: '201', tipo: 'Advertência', motivo: 'Lixo deixado no corredor', sit: 'Ciente' }
+  ];
+  var ICONES = {
+    mural: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+    tarefas: 'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',
+    novo: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 8v8M8 12h8',
+    contas: 'M5 6h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2M3 10h18M7 15h4',
+    mais: 'M5 12h.01M12 12h.01M19 12h.01'
+  };
+
+  function h(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function badge(sit) {
+    var c = SIT[sit] || SIT['Ciente'];
+    return '<span class="badge" style="background:' + c[0] + ';color:' + c[1] + '">' + h(sit) + '</span>';
+  }
+  function cab(sobre, titulo, lead, extra) {
+    return '<div class="cab"><div><div class="sobre">' + sobre + '</div><h1>' + titulo + '</h1><p class="lead">' + lead + '</p></div>' + (extra || '') + '</div>';
+  }
+  function tabela(cols, rows, aperta) {
+    var tpl = cols.map(function (c) { return c.w; }).join(' ');
+    var head = '<div class="tr th">' + cols.map(function (c) { return '<div' + (c.dir ? ' class="dir"' : '') + '>' + c.t + '</div>'; }).join('') + '</div>';
+    var body = rows.map(function (r) {
+      return '<div class="tr' + (aperta ? ' aperta' : '') + '">' + cols.map(function (c, i) {
+        return '<div class="td' + (i === 0 ? ' td1' : '') + (c.dir ? ' dir' : '') + '" data-l="' + c.t + '">' + (c.f ? c.f(r) : h(r[c.k])) + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+    return '<div class="tb" style="--cols:' + tpl + '">' + head + body + '</div>';
+  }
+  function conta(st) {
+    return S.itens.filter(function (i) { return i.tipo === 'chamado' && i.status === st; }).length;
+  }
+
+  /* ---------- telas ---------- */
+  function itemHTML(i) {
+    var st = ST[i.status];
+    var eChamado = i.tipo === 'chamado';
+    var ups = i.ups.length ? '<div class="ups">' + i.ups.map(function (u) {
+      return '<div class="up"><b>' + h(u.quando) + ' · ' + h(u.quem) + '</b><span>' + h(u.txt) + '</span></div>';
+    }).join('') + '</div>' : '';
+    var link = i.link ? '<div><button class="bt" data-a="ir" data-t="' + i.link + '">' + h(i.linkRotulo) + '</button></div>' : '';
+    var acoes = '';
+    if (S.sindico && eChamado && i.status !== 'concluido') {
+      if (S.agendando === i.id) {
+        acoes = '<div class="acoes"><label class="rot" for="dt-' + i.id + '">Data da visita</label>' +
+          '<input class="data" type="date" id="dt-' + i.id + '">' +
+          '<button class="bt pri" data-a="confirmarAgenda" data-id="' + i.id + '">Confirmar</button>' +
+          '<button class="bt" data-a="cancelarAgenda">Cancelar</button></div>';
+      } else {
+        acoes = '<div class="acoes">' +
+          (i.status === 'aberto' ? '<button class="bt contorno" data-a="agendar" data-id="' + i.id + '">Agendar</button>' : '') +
+          '<button class="bt pri" data-a="concluir" data-id="' + i.id + '">Marcar como realizado</button></div>';
+      }
+    }
+    return '<article class="item"><div class="quando"><b>' + h(i.dia) + '</b><span>' + h(i.mes) + '</span></div><div class="corpo">' +
+      '<div class="meta"><span class="rot">' + h(i.rotulo) + '</span><span class="autor">' + h(i.autor) + '</span>' +
+      (eChamado && st ? '<span class="badge" style="background:' + st.b + ';color:' + st.c + '">' + st.t + '</span>' : '') + '</div>' +
+      '<h2>' + h(i.titulo) + '</h2>' + (i.desc ? '<p>' + h(i.desc) + '</p>' : '') + ups + link + acoes + '</div></article>';
+  }
+
+  function telaMural() {
+    var lista = S.itens.filter(function (i) { return S.filtro === 'tudo' || (i.tipo === 'chamado' && i.status === S.filtro); });
+    var chips = [['tudo', 'Tudo'], ['aberto', 'Aguardando'], ['agendado', 'Agendados'], ['concluido', 'Realizados']].map(function (f) {
+      return '<button class="chip' + (S.filtro === f[0] ? ' on' : '') + '" data-a="filtro" data-f="' + f[0] + '">' + f[1] + '</button>';
+    }).join('');
+    return cab('Mural do condomínio', 'O que está acontecendo no prédio',
+        'O que os moradores pedem e o que a administração faz aparece aqui, por ordem de data, para todos verem.',
+        '<button class="bt pri" data-a="ir" data-t="novo">Abrir chamado</button>') +
+      '<div class="duas"><section class="painel larga" aria-label="Linha do tempo"><div class="filtros">' + chips + '</div>' +
+      (lista.length ? lista.map(itemHTML).join('') : '<p class="vazio">Nenhum chamado nesta situação.</p>') + '</section>' +
+      '<aside class="painel estreita">' +
+        '<div class="bloco"><h2>Chamados dos moradores</h2>' +
+          '<div class="par"><span>Aguardando o síndico</span><b>' + conta('aberto') + '</b></div>' +
+          '<div class="par"><span>Agendados</span><b>' + conta('agendado') + '</b></div>' +
+          '<div class="par"><span>Realizados em novembro</span><b>' + conta('concluido') + '</b></div></div>' +
+        '<div class="bloco"><h2>Compromissos do síndico</h2>' +
+          '<div class="comp">Caixa da semana de 16 a 22/11<b style="color:#1E5E3F">Publicado no prazo</b></div>' +
+          '<div class="comp">Chamados sem resposta há mais de 7 dias<b style="color:#1E5E3F">Nenhum</b></div>' +
+          '<div class="comp">Tarefas de rotina atrasadas<b style="color:#8E2B23">1 · Dedetização</b></div></div>' +
+        '<div class="bloco"><h2>Próximos agendamentos</h2>' +
+          '<div class="ag"><b>28/11</b><span>Visita técnica do elevador</span></div>' +
+          '<div class="ag"><b>05/12</b><span>Limpeza da caixa d\'água, sem água das 8h às 14h</span></div>' +
+          '<div class="ag"><b>10/12</b><span>Manutenção mensal do elevador</span></div></div>' +
+      '</aside></div>';
+  }
+
+  function telaNovo() {
+    var assuntos = ['Elevador', 'Portão e guarita', 'Iluminação', 'Limpeza', 'Água e gás', 'Salão de festas', 'Estacionamento', 'Barulho e convivência', 'Outro assunto'];
+    return cab('Abrir chamado', 'O que precisa ser visto?',
+        'O chamado vai para o mural e os síndicos recebem um e-mail na hora. Você recebe um e-mail quando ele for agendado e outro quando for realizado.') +
+      '<div class="painel form">' +
+        '<div class="campo"><label for="f-cat">Assunto</label><select id="f-cat">' + assuntos.map(function (a) { return '<option>' + a + '</option>'; }).join('') + '</select></div>' +
+        '<div class="campo"><label for="f-tit">Resumo em uma linha</label><input id="f-tit" type="text" placeholder="Ex.: Lâmpada queimada na garagem"></div>' +
+        '<div class="campo"><label for="f-desc">Detalhes</label><textarea id="f-desc" rows="4" placeholder="Onde fica, desde quando, o que você já viu."></textarea></div>' +
+        '<div><button class="bt" data-a="demo" data-m="No sistema de verdade, aqui abre a câmera ou a galeria para escolher a foto.">Tirar ou anexar foto</button></div>' +
+        '<label class="marcar"><input type="checkbox" id="f-anon"><span>Não mostrar o número do meu apartamento no mural</span></label>' +
+        '<div class="acoes"><button class="bt pri" data-a="publicar">Publicar no mural</button><button class="bt" data-a="ir" data-t="mural">Cancelar</button></div>' +
+      '</div>';
+  }
+
+  function telaTarefas() {
+    var sitCol = { t: 'Situação', w: 'minmax(0,1.1fr)', f: function (r) { return badge(r.sit); } };
+    return cab('Tarefas do síndico', 'O que precisa ser feito, e se foi feito',
+        'A rotina se repete sozinha. Quando o prazo passa sem a tarefa ser marcada como feita, ela aparece como atrasada para todos.',
+        S.sindico ? '<button class="bt pri" data-a="demo" data-m="No sistema de verdade, aqui o síndico cadastra a tarefa, o prazo e o responsável.">Nova tarefa</button>' : '') +
+      '<section class="painel mb"><h2 class="painel-t">Rotina do condomínio</h2>' +
+        tabela([{ t: 'Tarefa', k: 'nome', w: 'minmax(0,2.6fr)' }, { t: 'Frequência', k: 'freq', w: 'minmax(0,1fr)' }, { t: 'Última vez', k: 'ultima', w: 'minmax(0,1fr)' }, { t: 'Próxima', k: 'proxima', w: 'minmax(0,1fr)' }, sitCol], ROTINA) + '</section>' +
+      '<section class="painel"><h2 class="painel-t">Pendências</h2>' +
+        tabela([{ t: 'O que fazer', k: 'nome', w: 'minmax(0,2.6fr)' }, { t: 'De onde veio', k: 'origem', w: 'minmax(0,1.4fr)' }, { t: 'Responsável', k: 'resp', w: 'minmax(0,1fr)' }, { t: 'Prazo', k: 'prazo', w: 'minmax(0,.8fr)' }, sitCol], PENDENCIAS) + '</section>';
+  }
+
+  function telaContas() {
+    var w = SEMANAS[S.semana];
+    return cab('Prestação de contas', 'Caixa da semana',
+        'Toda segunda-feira o síndico informa o saldo da conta do condomínio e anexa o comprovante de cada gasto da semana anterior.',
+        S.sindico ? '<button class="bt pri" data-a="demo" data-m="No sistema de verdade, aqui o síndico digita o saldo da conta e anexa a foto ou o PDF de cada comprovante.">Lançar semana</button>' : '') +
+      '<section class="painel saldo mb">' +
+        '<div><span>Saldo informado em 23/11</span><b class="grande">R$ 25.217,55</b></div>' +
+        '<div><span>Próxima publicação</span><b>até segunda, 30/11</b></div>' +
+        '<div><span>Última semana</span><b style="color:#1E5E3F">publicada no prazo</b></div></section>' +
+      '<div class="duas"><section class="painel estreita semanas" aria-label="Semanas">' +
+        SEMANAS.map(function (s, i) {
+          return '<button class="sem' + (i === S.semana ? ' on' : '') + '" data-a="semana" data-i="' + i + '"><b>' + s.periodo + '</b><span' + (s.atraso ? ' class="atraso"' : '') + '>' + s.pub + '</span></button>';
+        }).join('') + '</section>' +
+      '<section class="painel larga"><h2 class="painel-t">Semana de ' + w.periodo + '</h2>' +
+        '<div class="quatro"><div><span>Saldo no início</span><b>' + w.inicio + '</b></div><div><span>Entradas</span><b>' + w.entradas + '</b></div>' +
+        '<div><span>Gastos</span><b>' + w.saidas + '</b></div><div><span>Saldo no fim</span><b>' + w.fim + '</b></div></div>' +
+        tabela([{ t: 'Gasto', k: 'nome', w: 'minmax(0,1fr)' }, { t: 'Data', k: 'data', w: '70px' }, { t: 'Valor', k: 'valor', w: '110px', dir: true },
+          { t: 'Comprovante', w: '150px', f: function (g) { return '<button class="lk" data-a="demo" data-m="No sistema de verdade, aqui abre a foto ou o PDF do comprovante.">Ver ' + h(g.doc) + '</button>'; } }], w.gastos, true) +
+        '<p class="nota">Nomes e apartamentos com taxa em atraso nunca aparecem no sistema.</p></section></div>';
+  }
+
+  function telaAssembleias() {
+    return cab('Assembleias e atas', 'O que foi decidido e o que virou realidade',
+        'Cada decisão aprovada em reunião vira uma pendência com prazo e responsável, e continua aqui até ser cumprida.') +
+      '<section class="painel reuniao mb"><div class="reuniao-top"><div><div class="rot">Próxima reunião</div><h2>Assembleia geral ordinária</h2>' +
+        '<div style="color:var(--tinta2)">10/03/2027, quarta, 19h30 · Salão de festas</div></div>' +
+        '<button class="bt" data-a="demo" data-m="No sistema de verdade, o morador escreve o assunto e ele entra na lista para a próxima reunião.">Sugerir assunto para a pauta</button></div>' +
+        '<ol><li>Prestação de contas de 2026</li><li>Orçamento e valor da taxa para 2027</li><li>Eleição de síndico, subsíndico e conselho</li><li>Assuntos sugeridos pelos moradores</li></ol></section>' +
+      '<section class="painel"><div class="ata-top"><div><h2>Assembleia de 12/11/2026</h2><span>Extraordinária · 21 unidades presentes</span></div>' +
+        '<button class="bt" data-a="demo" data-m="No sistema de verdade, aqui abre a ata assinada em PDF.">Abrir a ata</button></div>' +
+        tabela([{ t: 'Decisão', k: 'nome', w: 'minmax(0,2.6fr)' }, { t: 'Votação', k: 'votos', w: 'minmax(0,1.2fr)' }, { t: 'Situação', w: 'minmax(0,1.2fr)', f: function (r) { return badge(r.sit); } }], DECISOES) + '</section>';
+  }
+
+  function telaDocumentos() {
+    return cab('Documentos', 'Os papéis do condomínio', 'Regras, contratos e licenças que qualquer morador tem direito de consultar.') +
+      '<section class="painel">' + tabela([{ t: 'Documento', k: 'nome', w: 'minmax(0,2fr)' }, { t: 'Para que serve', k: 'serve', w: 'minmax(0,1.6fr)' }, { t: 'Validade', k: 'validade', w: 'minmax(0,1.2fr)' },
+        { t: '', w: '90px', f: function () { return '<button class="lk" data-a="demo" data-m="No sistema de verdade, aqui abre o arquivo.">Abrir</button>'; } }], DOCUMENTOS, true) + '</section>';
+  }
+
+  function telaUnidade() {
+    if (S.sindico) {
+      return cab('Síndico e conselho', 'Notificações e multas',
+          'O morador recebe por e-mail e na página dele, com prazo para defesa. Os outros moradores não veem nada disto.') +
+        '<div class="duas"><section class="painel form" style="flex:1 1 340px">' +
+          '<h2 style="font:600 15px/1.3 var(--titulo)">Nova notificação</h2>' +
+          '<div class="campo"><label for="n-apto">Apartamento</label><input id="n-apto" type="text" inputmode="numeric" placeholder="Ex.: 302"></div>' +
+          '<div class="campo"><label for="n-tipo">Tipo</label><select id="n-tipo"><option>Advertência</option><option>Multa</option></select></div>' +
+          '<div class="campo"><label for="n-regra">Regra descumprida</label><input id="n-regra" type="text" placeholder="Artigo da convenção ou do regimento"></div>' +
+          '<div class="campo"><label for="n-motivo">O que aconteceu</label><textarea id="n-motivo" rows="3"></textarea></div>' +
+          '<div class="acoes"><button class="bt" data-a="demo" data-m="No sistema de verdade, aqui abre a câmera ou a galeria.">Anexar foto ou documento</button>' +
+          '<button class="bt pri" data-a="demo" data-m="No sistema de verdade, a notificação vai para o e-mail e para a página particular do morador.">Enviar ao morador</button></div></section>' +
+        '<section class="painel larga"><h2 class="painel-t">Registro</h2>' +
+          tabela([{ t: 'Motivo', k: 'motivo', w: 'minmax(0,1fr)' }, { t: 'Data', k: 'data', w: '60px' }, { t: 'Apto', k: 'apto', w: '50px' }, { t: 'Tipo', k: 'tipo', w: '100px' },
+            { t: 'Situação', w: '110px', f: function (r) { return badge(r.sit); } }], REGISTRO) + '</section></div>';
+    }
+    var marcar = function (t) { return '<label class="marcar"><input type="checkbox" checked><span>' + t + '</span></label>'; };
+    return cab('Minha unidade · Apto 302', 'Minhas notificações',
+        'Página particular. Só você, o síndico e o conselho veem o que está aqui. Nada disto vai para o mural.') +
+      '<section class="painel notif mb"><div class="meta"><span class="rot">Advertência · 12/10/2026</span>' + badge('Ciente') + '</div>' +
+        '<h2>Veículo estacionado fora da vaga demarcada</h2>' +
+        '<p>Regra descumprida: regimento interno (artigo a preencher). Foto anexada pelo síndico. Prazo para defesa conforme a convenção.</p>' +
+        '<div class="acoes"><button class="bt contorno" data-a="demo" data-m="No sistema de verdade, aqui o morador escreve a defesa e ela vai para o síndico e o conselho.">Apresentar defesa</button>' +
+        '<button class="bt" data-a="demo" data-m="No sistema de verdade, aqui abre a foto.">Ver a foto</button></div></section>' +
+      '<section class="painel avisos-mail"><h2>Avisos por e-mail</h2>' +
+        marcar('Quando um chamado meu for agendado') + marcar('Quando um chamado meu for realizado') +
+        marcar('Quando o caixa da semana for publicado') + marcar('Comunicados e convocações de assembleia') + '</section>';
+  }
+
+  function telaMais() {
+    var seta = '<span aria-hidden="true">›</span>';
+    return cab('Mais', 'Outras áreas', 'O que não coube no menu de baixo.') +
+      '<section class="painel lista-mais">' +
+        '<button class="nav-mais" data-a="ir" data-t="assembleias">Assembleias e atas' + seta + '</button>' +
+        '<button class="nav-mais" data-a="ir" data-t="documentos">Documentos' + seta + '</button>' +
+        '<button class="nav-mais" data-a="ir" data-t="unidade">' + (S.sindico ? 'Notificações e multas' : 'Minhas notificações') + seta + '</button>' +
+      '</section>';
+  }
+
+  /* ---------- moldura ---------- */
+  function render() {
+    var grupos = [
+      ['Dia a dia', [['mural', 'Mural'], ['novo', 'Abrir chamado'], ['tarefas', 'Tarefas do síndico']]],
+      ['Prestação de contas', [['contas', 'Caixa da semana']]],
+      ['Condomínio', [['assembleias', 'Assembleias e atas'], ['documentos', 'Documentos']]],
+      [S.sindico ? 'Síndico e conselho' : 'Minha unidade', [['unidade', S.sindico ? 'Notificações e multas' : 'Minhas notificações']]]
+    ];
+    var side = '<nav class="side" aria-label="Menu principal"><div class="marca"><small>RESIDENCIAL</small><b>SANTA CECÍLIA</b><i></i><span>Nº 591 · Colinas · Cachoeirinha</span></div>' +
+      grupos.map(function (g) {
+        return '<div class="grupo"><div class="grupo-t">' + g[0] + '</div>' + g[1].map(function (it) {
+          return '<button class="nav-item' + (S.tela === it[0] ? ' on' : '') + '" data-a="ir" data-t="' + it[0] + '">' + it[1] + '</button>';
+        }).join('') + '</div>';
+      }).join('') +
+      '<div class="quem"><div class="quem-in"><div><small>Você está como</small><b>' + (S.sindico ? 'Síndico' : 'Morador · Apto 302') + '</b></div>' +
+      '<button class="bt-claro" data-a="papel">' + (S.sindico ? 'Ver como morador' : 'Ver como síndico') + '</button></div></div></nav>';
+
+    var top = '<header class="top"><div class="marca"><small>RESIDENCIAL</small><b>SANTA CECÍLIA</b><i></i></div>' +
+      '<button class="bt-claro" data-a="papel"><span>Você está como</span>' + (S.sindico ? 'Síndico' : 'Morador · 302') + '</button></header>';
+
+    var emMais = ['mais', 'assembleias', 'documentos', 'unidade'].indexOf(S.tela) >= 0;
+    var tabs = '<nav class="tabs" aria-label="Menu">' + [['mural', 'Mural'], ['tarefas', 'Tarefas'], ['novo', 'Chamado'], ['contas', 'Caixa'], ['mais', 'Mais']].map(function (t) {
+      var on = t[0] === 'mais' ? emMais : S.tela === t[0];
+      return '<button class="tab' + (on ? ' on' : '') + '" data-a="ir" data-t="' + t[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONES[t[0]] + '"/></svg><span>' + t[1] + '</span></button>';
+    }).join('') + '</nav>';
+
+    var telas = { mural: telaMural, novo: telaNovo, tarefas: telaTarefas, contas: telaContas, assembleias: telaAssembleias, documentos: telaDocumentos, unidade: telaUnidade, mais: telaMais };
+    var toast = S.aviso ? '<div class="toast" role="status"><span>' + h(S.aviso) + '</span><button data-a="fechar">Fechar</button></div>' : '';
+
+    document.getElementById('app').innerHTML = '<div class="shell">' + side + top +
+      '<main><div class="demo">Protótipo de demonstração. Valores, apartamentos e datas são exemplos.</div><div class="conteudo">' + telas[S.tela]() + '</div></main>' +
+      tabs + '</div>' + toast;
+  }
+
+  var timer = null;
+  function avisar(txt) {
+    S.aviso = txt;
+    clearTimeout(timer);
+    timer = setTimeout(function () { S.aviso = null; var t = document.querySelector('.toast'); if (t) t.remove(); }, 7000);
+  }
+  function achar(id) {
+    return S.itens.filter(function (i) { return String(i.id) === String(id); })[0];
+  }
+  function hoje() {
+    var d = new Date();
+    var meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    var dias = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    var dd = ('0' + d.getDate()).slice(-2);
+    return { dia: dd, mes: meses[d.getMonth()] + ' · ' + dias[d.getDay()], curta: dd + '/' + ('0' + (d.getMonth() + 1)).slice(-2) };
+  }
+
+  var acoes = {
+    ir: function (d) { if (location.hash.slice(1) === d.t) { S.tela = d.t; render(); } else { location.hash = d.t; } },
+    papel: function () { S.sindico = !S.sindico; S.agendando = null; S.aviso = null; render(); },
+    filtro: function (d) { S.filtro = d.f; render(); },
+    semana: function (d) { S.semana = Number(d.i); render(); },
+    fechar: function () { S.aviso = null; render(); },
+    demo: function (d) { avisar(d.m); render(); },
+    agendar: function (d) { S.agendando = Number(d.id); render(); var el = document.getElementById('dt-' + d.id); if (el) el.focus(); },
+    cancelarAgenda: function () { S.agendando = null; render(); },
+    confirmarAgenda: function (d) {
+      var el = document.getElementById('dt-' + d.id);
+      var v = el ? el.value : '';
+      if (!v) { avisar('Escolha a data da visita.'); render(); var e2 = document.getElementById('dt-' + d.id); if (e2) e2.focus(); return; }
+      var p = v.split('-');
+      var it = achar(d.id);
+      it.status = 'agendado';
+      it.ups.push({ quando: hoje().curta, quem: 'Síndico', txt: 'Agendado para ' + p[2] + '/' + p[1] + '.' });
+      S.agendando = null;
+      avisar('Agendamento publicado no mural. O morador que abriu o chamado foi avisado por e-mail.');
+      render();
+    },
+    concluir: function (d) {
+      var it = achar(d.id);
+      it.status = 'concluido';
+      it.ups.push({ quando: hoje().curta, quem: 'Síndico', txt: 'Serviço realizado. O comprovante vai no caixa da semana.' });
+      avisar('Chamado marcado como realizado. O morador que abriu o chamado foi avisado por e-mail.');
+      render();
+    },
+    publicar: function () {
+      var titulo = document.getElementById('f-tit').value.trim();
+      if (!titulo) { avisar('Escreva o resumo em uma linha antes de publicar.'); var t = document.querySelector('.toast'); if (t) t.remove(); document.body.insertAdjacentHTML('beforeend', '<div class="toast" role="status"><span>' + h(S.aviso) + '</span><button data-a="fechar">Fechar</button></div>'); document.getElementById('f-tit').focus(); return; }
+      var hj = hoje();
+      S.itens.unshift({ id: Date.now(), tipo: 'chamado', dia: hj.dia, mes: hj.mes, rotulo: 'Chamado · ' + document.getElementById('f-cat').value,
+        autor: document.getElementById('f-anon').checked ? 'Morador' : 'Apto 302', status: 'aberto', titulo: titulo,
+        desc: document.getElementById('f-desc').value.trim(), ups: [] });
+      S.filtro = 'tudo';
+      avisar('Chamado publicado no mural. Os síndicos foram avisados por e-mail.');
+      if (location.hash.slice(1) === 'mural') { S.tela = 'mural'; render(); } else { S.tela = 'mural'; location.hash = 'mural'; }
+    }
+  };
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-a]');
+    if (!el) return;
+    var fn = acoes[el.dataset.a];
+    if (fn) fn(el.dataset);
+  });
+  window.addEventListener('hashchange', function () {
+    var t = location.hash.slice(1);
+    S.tela = TELAS.indexOf(t) >= 0 ? t : 'mural';
+    S.agendando = null;
+    render();
+    window.scrollTo(0, 0);
+  });
+
+  var inicial = location.hash.slice(1);
+  if (TELAS.indexOf(inicial) >= 0) S.tela = inicial;
+  render();
+})();
+</script>
+</body>
+</html>
